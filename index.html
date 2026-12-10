@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Butler: a product walkthrough · Robert Speer</title>
+<meta name="description" content="A 5-minute walkthrough of Quality Butler, an AI agent that keeps a live product low-risk, secure and well documented, and reports it in plain language.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quality Butler: a product walkthrough">
+<meta property="og:description" content="An AI agent that keeps a live product low-risk, secure and well documented, and reports it in plain language. 5-minute video by Robert Speer.">
+<meta property="og:image" content="https://prairieaster-ai.github.io/quality-butler/poster.jpg">
+<meta property="og:url" content="https://prairieaster-ai.github.io/quality-butler/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1f33'/><path d='M9 17l4.5 4.5L23 11' stroke='%23f0a500' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+  :root {
+    --ink: #0b1f33; --ink-2: #33475b; --muted: #5f7186; --line: #e3e8ef; --bg: #f7f9fc; --card: #fff;
+    --accent: #f0a500; --accent-soft: #fff4d6; --good: #13795b; --link: #0a5bd3;
+    --radius: 14px; --shadow: 0 1px 2px rgba(11,31,51,.06), 0 8px 24px rgba(11,31,51,.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  header.hero { background: radial-gradient(1200px 500px at 80% -10%, #1d4a73 0%, transparent 60%), linear-gradient(180deg, #0b1f33, #0f2a45); color: #fff; padding: 56px 0 120px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #ffd27a; background: rgba(240,165,0,.12); border: 1px solid rgba(240,165,0,.35); padding: 5px 12px; border-radius: 999px; }
+  .hero h1 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.12; letter-spacing: -.02em; margin: 18px 0 14px; max-width: 880px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lede { font-size: 19px; color: #c9d6e3; max-width: 760px; margin: 0; }
+  .byline { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 22px; color: #a9bccf; font-size: 15px; }
+  .byline strong { color: #fff; font-weight: 600; }
+
+  /* Video */
+  .player { margin-top: -88px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+  .video-card { background: #000; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(11,31,51,.35); }
+  video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+  .chapters { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 10px 10px; }
+  .chapters h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 12px 8px; }
+  .chapters ol { list-style: none; margin: 0; padding: 0; }
+  .chapters button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 46px 1fr; gap: 6px; width: 100%; padding: 9px 12px; border-radius: 10px; font-size: 15px; color: var(--ink-2); }
+  .chapters button:hover { background: var(--bg); }
+  .chapters button:focus-visible { outline: 2px solid var(--link); }
+  .chapters button.on { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+  .chapters time { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500; }
+
+  section { padding: 64px 0 8px; }
+  h2.title { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.01em; margin: 0 0 8px; }
+  p.sub { color: var(--muted); margin: 0 0 28px; max-width: 720px; font-size: 17px; }
+
+  /* Outcomes */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  .stat .k { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 34px; font-weight: 750; letter-spacing: -.02em; margin: 6px 0 2px; }
+  .stat .v small { font-size: 18px; color: var(--muted); font-weight: 600; }
+  .stat .v .to { color: var(--good); }
+  .stat p { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
+  .note { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px 22px; box-shadow: var(--shadow); }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+
+  /* Evidence links */
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  a.tile { display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 18px; box-shadow: var(--shadow); color: var(--ink); transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease; }
+  a.tile:hover { text-decoration: none; transform: translateY(-2px); border-color: #c9d3df; box-shadow: 0 2px 4px rgba(11,31,51,.06), 0 14px 32px rgba(11,31,51,.10); }
+  a.tile:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .tile .tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #7a5200; background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; }
+  .tile .tag.live { color: var(--good); background: #e3f5ee; }
+  .tile h3 { margin: 4px 0 0; font-size: 17.5px; }
+  .tile p { margin: 0; color: var(--ink-2); font-size: 15px; flex: 1; }
+  .tile .go { font-size: 14px; color: var(--link); font-weight: 600; margin-top: 6px; }
+  .tile.feature { grid-column: span 2; background: linear-gradient(135deg, #fff 0%, #fffaf0 100%); border-color: #f3dfa9; }
+
+  /* Fit */
+  .fit { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 28px; margin: 0; padding: 0; list-style: none; }
+  .fit li { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; font-size: 15.5px; color: var(--ink-2); }
+  .fit strong { color: var(--ink); }
+
+  details.transcript { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 22px; box-shadow: var(--shadow); }
+  details.transcript summary { cursor: pointer; padding: 16px 0; font-weight: 650; font-size: 17px; }
+  details.transcript h3 { font-size: 15px; margin: 18px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  details.transcript p { margin: 0 0 6px; color: var(--ink-2); max-width: 780px; }
+
+  footer { margin-top: 72px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .player { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .steps, .links { grid-template-columns: 1fr; }
+    .tile.feature { grid-column: auto; }
+    .fit { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } .hero { padding-bottom: 100px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a.tile { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">▶ Product walkthrough · 4 min 38 s</span>
+    <h1>Quality Butler: an AI agent that keeps a live product <em>low-risk</em>, <em>secure</em> and <em>documented</em>.</h1>
+    <p class="lede">It reviews every change, checks security every week, generates the onboarding guide and reference docs from the code, and reports it all on a dashboard a non-technical leader can read in ten seconds.</p>
+    <div class="byline"><span><strong>Robert Speer</strong> · Technical Product Manager</span><span>Demo product: <a href="https://www.nearestniceweather.com" style="color:#ffd27a">Nearest Nice Weather</a></span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap player">
+    <div class="video-card">
+      <video id="v" controls preload="metadata" playsinline poster="poster.jpg">
+        <source src="walkthrough.mp4" type="video/mp4">
+        <track kind="captions" src="captions.vtt" srclang="en" label="English">
+        Your browser can't play this video. <a href="walkthrough.mp4">Download it</a> instead.
+      </video>
+    </div>
+    <nav class="chapters" aria-label="Video chapters">
+      <h2>Chapters</h2>
+      <ol id="ch">
+        <li><button data-t="0"><time>0:00</time><span>The problem</span></button></li>
+        <li><button data-t="38"><time>0:38</time><span>The tool</span></button></li>
+        <li><button data-t="67"><time>1:07</time><span>The dashboard</span></button></li>
+        <li><button data-t="108"><time>1:48</time><span>Security after launch</span></button></li>
+        <li><button data-t="143"><time>2:23</time><span>Documentation &amp; onboarding</span></button></li>
+        <li><button data-t="182"><time>3:02</time><span>Looking back</span></button></li>
+        <li><button data-t="213"><time>3:33</time><span>Fit to the role</span></button></li>
+        <li><button data-t="252"><time>4:12</time><span>Applying the pattern</span></button></li>
+      </ol>
+    </nav>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">The outcome on a live product</h2>
+      <p class="sub">Measured on Nearest Nice Weather, before and after Quality Butler. Every figure links back to the public dashboard.</p>
+      <div class="stats">
+        <div class="stat"><div class="k">Automated test coverage</div><div class="v"><small>36%</small> → <span class="to">83%</span></div><p>Share of the code checked by automated tests on every change.</p></div>
+        <div class="stat"><div class="k">Documentation coverage</div><div class="v"><small>~⅓</small> → <span class="to">100%</span></div><p>Generated from the code, and a check blocks undocumented changes.</p></div>
+        <div class="stat"><div class="k">Unused code removed</div><div class="v"><span class="to">~750</span> <small>lines</small></div><p>Less to maintain, and less to secure.</p></div>
+        <div class="stat"><div class="k">Security checks</div><div class="v"><span class="to">Weekly</span></div><p>Every new vulnerability becomes a tracked issue with a recommended fix.</p></div>
+      </div>
+      <p class="note">Source: the before/after table on the <a href="https://github.com/PrairieAster-Ai/nearest-nice-weather/wiki/Code-Health-Dashboard#-what-quality-butler-did-on-this-codebase">Code Health Dashboard</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">How it works</h2>
+      <p class="sub">Automation with a human checkpoint where it matters.</p>
+      <div class="steps">
+        <div class="step"><h3>Measure, every change and every week</h3><p>Grades code health, scans third-party packages for known vulnerabilities, and checks that documentation still matches the code.</p></div>
+        <div class="step"><h3>Fix only what's safe</h3><p>Routine, mechanical problems are fixed automatically and proposed for review. Nothing risky changes without a person.</p></div>
+        <div class="step"><h3>Escalate with evidence</h3><p>Anything that needs judgment becomes a tracked issue with the evidence and a recommended fix, ranked by payoff on the dashboard.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">See it live</h2>
+      <p class="sub">Everything in the video is public. These are the pages it walks through.</p>
+      <div class="links">
+        <a class="tile feature" href="https://github.com/PrairieAster-Ai/nearest-nice-weather/wiki/Code-Health-Dashboard">
+          <span class="tag">Dashboard</span><h3>Code Health Dashboard</h3>
+          <p>One grade, a ten-second plain-language summary, and every measure grouped by the business outcome it drives: lower risk from change, faster delivery, less key-person risk. Plus the before/after and a ranked "what to fix next."</p>
+          <span class="go">Open the dashboard →</span></a>
+        <a class="tile" href="https://github.com/PrairieAster-Ai/nearest-nice-weather/wiki/For-Hiring-Managers">
+          <span class="tag">Start here</span><h3>For Hiring Managers</h3>
+          <p>A 10-minute guided read: the AI tools on display and the product decisions behind them.</p>
+          <span class="go">Read the guide →</span></a>
+        <a class="tile" href="https://github.com/PrairieAster-Ai/nearest-nice-weather/issues?q=is%3Aissue%20state%3Aopen%20%22security(deps)%22%20in%3Atitle">
+          <span class="tag">Security</span><h3>Automated security findings</h3>
+          <p>Each new vulnerability the weekly check found, filed as an issue with where it runs and the fix.</p>
+          <span class="go">View the issues →</span></a>
+        <a class="tile" href="https://github.com/PrairieAster-Ai/nearest-nice-weather/wiki/Getting-Started">
+          <span class="tag">Onboarding</span><h3>Getting Started guide</h3>
+          <p>Generated from the product itself: two commands take a new developer from a fresh copy to a running app.</p>
+          <span class="go">See the guide →</span></a>
+        <a class="tile" href="https://github.com/PrairieAster-Ai/nearest-nice-weather/wiki/Reference-Home">
+          <span class="tag">Documentation</span><h3>Generated API reference</h3>
+          <p>Every part of the app explained, generated from the code so it can't drift out of date.</p>
+          <span class="go">Browse the reference →</span></a>
+        <a class="tile" href="https://github.com/PrairieAster-Ai/quality-butler">
+          <span class="tag">Open source</span><h3>Quality Butler on GitHub</h3>
+          <p>The agent itself: requirements, design and the skills it runs.</p>
+          <span class="go">View the repo →</span></a>
+        <a class="tile" href="https://www.nearestniceweather.com">
+          <span class="tag live">Live app</span><h3>Nearest Nice Weather</h3>
+          <p>The demo product: finds Minnesota parks and trails with good weather right now.</p>
+          <span class="go">Open the app →</span></a>
+        <a class="tile" href="https://github.com/PrairieAster-Ai/nearest-nice-weather/wiki">
+          <span class="tag">Wiki</span><h3>Project wiki</h3>
+          <p>Product decisions, roadmap, architecture and the full documentation set.</p>
+          <span class="go">Open the wiki →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">What this shows about how I work</h2>
+      <p class="sub">The same pattern applies to any AI rollout, including customer support automation.</p>
+      <ul class="fit">
+        <li><strong>Hands-on delivery.</strong> I scoped it, wrote the requirements, built it with AI-assisted development, and run it.</li>
+        <li><strong>Governance.</strong> Every change is reviewed and documented the same way, and every finding becomes a tracked issue.</li>
+        <li><strong>Measurement.</strong> A report leadership can read, with a before and after, and what to fix next ranked by payoff.</li>
+        <li><strong>Security &amp; risk.</strong> Risk stated in business terms, ready for a conversation with Legal and IT.</li>
+        <li><strong>Enablement.</strong> Generated onboarding gets a new builder productive without pulling a senior person off their work.</li>
+        <li><strong>Honest reporting.</strong> Check that what automation reports is actually true, and send uncertain cases to a person with the evidence.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <details class="transcript">
+        <summary>Read the transcript</summary>
+        <div id="tx"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Robert Speer · Technical Product Manager</span>
+    <span><a href="https://github.com/PrairieAster-Ai">PrairieAster-Ai on GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  const v = document.getElementById('v');
+  const btns = [...document.querySelectorAll('#ch button')];
+  btns.forEach(b => b.addEventListener('click', () => { v.currentTime = +b.dataset.t; v.play(); }));
+  v.addEventListener('timeupdate', () => {
+    let cur = 0; btns.forEach((b, i) => { if (v.currentTime >= +b.dataset.t - 0.25) cur = i; });
+    btns.forEach((b, i) => b.classList.toggle('on', i === cur));
+  });
+  btns[0].classList.add('on');
+  // Transcript from the caption file, grouped by chapter.
+  fetch('captions.vtt').then(r => r.text()).then(t => {
+    const cues = t.split(/\n\n+/).map(b => b.split('\n')).filter(l => l[1] && l[1].includes('-->'))
+      .map(l => { const [a] = l[1].split(' --> '); const [h, m, s] = a.split(':'); return { t: +h * 3600 + +m * 60 + +s, text: l.slice(2).join(' ') }; });
+    const tx = document.getElementById('tx');
+    btns.forEach((b, i) => {
+      const from = +b.dataset.t - 0.5, to = btns[i + 1] ? +btns[i + 1].dataset.t - 0.5 : 1e9;
+      const h = document.createElement('h3'); h.textContent = b.querySelector('span').textContent; tx.append(h);
+      const p = document.createElement('p'); p.textContent = cues.filter(c => c.t >= from && c.t < to).map(c => c.text).join(' '); tx.append(p);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.008
+I'm a technical product manager.
+
+2
+00:00:02.008 --> 00:00:11.647
+This is Nearest Nice Weather, a live app I built as a demo project, to show my AI tools working on a real product.
+
+3
+00:00:11.647 --> 00:00:16.064
+It helps people in Minnesota find good weather for a trip.
+
+4
+00:00:16.064 --> 00:00:20.884
+Any live product has the same problem I set out to solve.
+
+5
+00:00:20.884 --> 00:00:23.695
+Every release carries risk you can't see.
+
+6
+00:00:23.695 --> 00:00:26.506
+Security checks happen only when someone remembers.
+
+7
+00:00:26.506 --> 00:00:31.325
+Documentation drifts, so bringing on a new developer is slow and expensive.
+
+8
+00:00:31.325 --> 00:00:38.153
+And there's no plain way to tell a stakeholder whether the product is getting healthier, or riskier.
+
+9
+00:00:38.953 --> 00:00:41.746
+So I scoped and shipped Quality Butler.
+
+10
+00:00:41.746 --> 00:00:49.326
+I wrote the requirements, defined who it serves and what success looks like, and built it with AI-assisted development.
+
+11
+00:00:49.326 --> 00:00:55.311
+It's an AI agent that reviews every change, and runs a full check every week.
+
+12
+00:00:55.311 --> 00:00:58.503
+It fixes only what is safe and routine.
+
+13
+00:00:58.503 --> 00:01:02.892
+Anything that needs judgment goes to a person, with the evidence.
+
+14
+00:01:02.892 --> 00:01:06.882
+It's a governance layer for software that AI helped write.
+
+15
+00:01:07.682 --> 00:01:09.474
+This is what it delivers.
+
+16
+00:01:09.474 --> 00:01:13.060
+One dashboard, written for the person who approves the budget.
+
+17
+00:01:13.060 --> 00:01:17.004
+A grade, and a summary you can read in ten seconds.
+
+18
+00:01:17.004 --> 00:01:20.948
+Then every measure is grouped by the business outcome it drives.
+
+19
+00:01:20.948 --> 00:01:22.382
+Lower risk from change.
+
+20
+00:01:22.382 --> 00:01:23.100
+Faster delivery.
+
+21
+00:01:23.100 --> 00:01:25.609
+And less dependence on any one person.
+
+22
+00:01:25.609 --> 00:01:28.478
+Each one says healthy, watch, or act now.
+
+23
+00:01:28.478 --> 00:01:32.063
+And here is the before and after on this product.
+
+24
+00:01:32.063 --> 00:01:37.083
+Automated tests went from checking thirty six percent of the code, to eighty three.
+
+25
+00:01:37.083 --> 00:01:40.669
+Documentation went from about a third, to all of it.
+
+26
+00:01:40.669 --> 00:01:44.971
+And about seven hundred and fifty lines of unused code came out.
+
+27
+00:01:44.971 --> 00:01:47.840
+That's less to maintain, and less to secure.
+
+28
+00:01:48.640 --> 00:01:51.984
+After launch, the risk moved outside our own code.
+
+29
+00:01:51.984 --> 00:02:01.272
+The app is built on hundreds of third-party components, and new vulnerabilities are disclosed in them every week, even when nothing we wrote has changed.
+
+30
+00:02:01.272 --> 00:02:03.130
+The weekly check catches them.
+
+31
+00:02:03.130 --> 00:02:06.845
+The summary says in one sentence where the exposure is.
+
+32
+00:02:06.845 --> 00:02:09.446
+Most of it is in development tooling.
+
+33
+00:02:09.446 --> 00:02:15.762
+The few in production packages have fixes ready, and they go to the top of the list.
+
+34
+00:02:15.762 --> 00:02:19.477
+Each finding becomes a tracked issue with a recommended fix.
+
+35
+00:02:19.477 --> 00:02:23.193
+And the dashboard ranks what to fix next, by payoff.
+
+36
+00:02:23.993 --> 00:02:26.319
+Documentation is where onboarding cost hides.
+
+37
+00:02:26.319 --> 00:02:32.137
+A new developer can take days of a senior person's time before they are productive.
+
+38
+00:02:32.137 --> 00:02:36.403
+Quality Butler generates the getting started guide from the product itself.
+
+39
+00:02:36.403 --> 00:02:43.383
+Two commands set everything up, and tell a newcomer exactly what is missing, and how to fix it.
+
+40
+00:02:43.383 --> 00:02:46.874
+It's now the start here page for the project.
+
+41
+00:02:46.874 --> 00:02:53.466
+It also generates the reference documentation from the code, so every part of the app is explained.
+
+42
+00:02:53.466 --> 00:02:57.344
+A check blocks any change that would leave something undocumented.
+
+43
+00:02:57.344 --> 00:03:01.223
+And because it's generated, it can't drift out of date.
+
+44
+00:03:02.023 --> 00:03:04.603
+Looking back, two choices made it work.
+
+45
+00:03:04.603 --> 00:03:14.188
+First, I designed the dashboard for the person who approves the budget, not for the developer, so the summary is something a leader will actually read.
+
+46
+00:03:14.188 --> 00:03:20.086
+Second, I made the documentation generated, not written, so it stays true without anyone maintaining it.
+
+47
+00:03:20.086 --> 00:03:28.933
+If I started again, I'd capture a time and cost baseline on day one, so I could report hours saved alongside the quality gains.
+
+48
+00:03:28.933 --> 00:03:32.619
+That's the first thing I'd do on your support rollout.
+
+49
+00:03:33.419 --> 00:03:37.536
+Here's how this maps to the Applied AI Lead role.
+
+50
+00:03:37.536 --> 00:03:43.301
+Hands-on delivery: I scoped it, built it with AI tools, and I run it.
+
+51
+00:03:43.301 --> 00:03:51.947
+Governance: every change is reviewed and documented the same way, and every finding becomes a tracked issue, not a forgotten email.
+
+52
+00:03:51.947 --> 00:03:56.476
+Measurement: a report leadership can read, with a before and after.
+
+53
+00:03:56.476 --> 00:04:04.298
+Security: risk is stated in business terms, which is the conversation you need to have with Legal and IT.
+
+54
+00:04:04.298 --> 00:04:11.709
+And enablement: generated onboarding gets a new builder productive sooner, without pulling a senior person off their work.
+
+55
+00:04:12.509 --> 00:04:15.875
+The same pattern fits your AI support rollout.
+
+56
+00:04:15.875 --> 00:04:17.979
+Measure a baseline before go-live.
+
+57
+00:04:17.979 --> 00:04:21.765
+Check that what the automation reports is actually true.
+
+58
+00:04:21.765 --> 00:04:25.552
+Send uncertain cases to a person, with the evidence.
+
+59
+00:04:25.552 --> 00:04:32.284
+And report savings realized against savings projected, on a page leadership can read in ten seconds.
+
+60
+00:04:32.284 --> 00:04:36.912
+That's how I'd keep risk low, and costs visible, at ATG.
